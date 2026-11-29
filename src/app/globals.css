@@ -20,6 +20,7 @@
   /* Backgrounds */
   --color-app: #f7f8fa;
   --color-sidebar: #f1f3f6;
+  --color-sidebar-hover: #e8ebef;
   --color-surface: #ffffff;
   --color-elevated: #ffffff;
   --color-subtle: #f1f3f6;
@@ -167,6 +168,20 @@
   --animate-dialog-out: dialog-out 120ms var(--ease-standard) forwards;
   --animate-sheet-in: sheet-in 200ms var(--ease-standard);
   --animate-sheet-out: sheet-out 150ms var(--ease-standard) forwards;
+
+  --animate-drawer-in: drawer-in 200ms var(--ease-standard);
+  --animate-drawer-out: drawer-out 150ms var(--ease-standard) forwards;
+
+  @keyframes drawer-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes drawer-out {
+    to {
+      transform: translateX(-100%);
+    }
+  }
 
   @keyframes overlay-in {
     from {

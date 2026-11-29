@@ -14,6 +14,8 @@ export const MEMBERS: Member[] = [
   { id: "u5", name: "Sofia Romero", email: "sofia@acme.store" },
 ];
 
+export const CURRENT_USER = {...MEMBERS[0], role : "Ops manager" }
+
 type Seed = [
   title: string,
   status: RecordStatus,

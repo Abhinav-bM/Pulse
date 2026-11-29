@@ -9,7 +9,7 @@ import { Button } from "./button";
 
 /** Card container. Scrolls horizontally when columns don't fit (tablet). */
 export function TableContainer({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("overflow-x-auto rounded-md border bg-surface", className)} {...props} />;
+  return <div className={cn("relative overflow-x-auto rounded-md border bg-surface", className)} {...props} />;
 }
 
 export function Table({ className, ...props }: ComponentProps<"table">) {

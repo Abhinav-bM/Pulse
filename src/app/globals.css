@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Remove tailwind defaults so only our custom styles are used */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-white: #ffffff;
+
+  /* Brand */
+  --color-primary: #2b59c3;
+  --color-primary-hover: #244ba6;
+  --color-primary-active: #1e3f8a;
+  --color-primary-subtle: #eef2fc;
+  --color-primary-border: #c5d3f3;
+  --color-primary-text: #2448a0;
+
+  /* Backgrounds */
+  --color-app: #f7f8fa;
+  --color-sidebar: #f1f3f6;
+  --color-surface: #ffffff;
+  --color-elevated: #ffffff;
+  --color-subtle: #f1f3f6;
+  --color-hover: #f5f6f8;
+  --color-disabled: #f1f3f6;
+  --color-overlay: rgb(21 24 30 / 0.4);
+  --color-tooltip: #15181e;
+
+  /* Text (foreground) */
+  --color-fg: #15181e;
+  --color-fg-secondary: #4a5160;
+  --color-fg-muted: #6b7280;
+  --color-fg-disabled: #a3a9b5;
+  --color-fg-inverse: #ffffff;
+
+  /* Borders */
+  --color-border: #e3e6eb;
+  --color-divider: #edeff2;
+  --color-border-strong: #c9ced7;
+  --color-input: #868d9a;
+  --color-input-hover: #6b7280;
+
+  /* Semantic */
+  --color-success: #1f8a4c;
+  --color-success-bg: #ecf7f0;
+  --color-success-border: #bce2ca;
+  --color-success-text: #176639;
+
+  --color-warning: #b26b00;
+  --color-warning-bg: #fef6e6;
+  --color-warning-border: #f3d7a1;
+  --color-warning-text: #8a5300;
+
+  --color-danger: #c93030;
+  --color-danger-hover: #b02828;
+  --color-danger-active: #962121;
+  --color-danger-bg: #fdefef;
+  --color-danger-border: #f3c4c4;
+  --color-danger-text: #a42323;
+
+  --color-info: #0e7ea5;
+  --color-info-bg: #e9f5fa;
+  --color-info-border: #b3ddeb;
+  --color-info-text: #0b6482;
+
+  /* Record status */
+  --color-status-pending-bg: #ffffff;
+  --color-status-pending-border: #d5d9e0;
+  --color-status-pending-text: #4a5160;
+
+  --color-status-progress-bg: #eef2fc;
+  --color-status-progress-border: #c5d3f3;
+  --color-status-progress-text: #2448a0;
+
+  --color-status-completed-bg: #ecf7f0;
+  --color-status-completed-border: #bce2ca;
+  --color-status-completed-text: #176639;
+
+  --color-status-cancelled-bg: #f1f3f6;
+  --color-status-cancelled-border: #e3e6eb;
+  --color-status-cancelled-text: #5f6676;
+
+  /* Priority */
+  --color-priority-low: #868d9a;
+  --color-priority-medium: #b26b00;
+  --color-priority-high: #d2571f;
+  --color-priority-urgent: #a42323;
+
+  /* Charts */
+  --color-chart-1: #2b59c3;
+  --color-chart-2: #5e80d6;
+  --color-chart-3: #a7bbea;
+  --color-chart-neutral: #c9ced7;
+  --color-chart-grid: #edeff2;
+  --color-chart-axis: #6b7280;
+  --color-chart-pending: #9aa1ad;
+
+  /* Avatar fallback tints (initials), picked deterministically per person */
+  --color-avatar-1-bg: #e6ecfa;
+  --color-avatar-1-fg: #2448a0;
+  --color-avatar-2-bg: #e5f3ec;
+  --color-avatar-2-fg: #176639;
+  --color-avatar-3-bg: #fbefe2;
+  --color-avatar-3-fg: #8a5300;
+  --color-avatar-4-bg: #eee9f8;
+  --color-avatar-4-fg: #5b3fa6;
+  --color-avatar-5-bg: #e3f2f6;
+  --color-avatar-5-fg: #0b6482;
+  --color-avatar-6-bg: #f1f3f6;
+  --color-avatar-6-fg: #4a5160;
+
+  /* Typography (size / line height / spacing / weight) */
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.125rem;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 600;
+
+  --text-heading: 1rem;
+  --text-heading--line-height: 1.5rem;
+  --text-heading--letter-spacing: -0.005em;
+  --text-heading--font-weight: 600;
+
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.125rem;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--letter-spacing: 0.01em;
+  --text-caption--font-weight: 500;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(16 24 40 / 0.08), 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-md:
+    0 6px 16px -4px rgb(16 24 40 / 0.1), 0 2px 4px -2px rgb(16 24 40 / 0.05);
+  --shadow-lg:
+    0 20px 40px -12px rgb(16 24 40 / 0.2), 0 4px 8px -4px rgb(16 24 40 / 0.06);
+
+  /* Motion  */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Animations */
+@theme {
+  --animate-menu-in: menu-in 120ms var(--ease-standard);
+  --animate-menu-out: menu-out 100ms var(--ease-standard) forwards;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-overlay-in: overlay-in 150ms var(--ease-standard);
+  --animate-overlay-out: overlay-out 150ms var(--ease-standard) forwards;
+  --animate-dialog-in: dialog-in 150ms var(--ease-standard);
+  --animate-dialog-out: dialog-out 120ms var(--ease-standard) forwards;
+  --animate-sheet-in: sheet-in 200ms var(--ease-standard);
+  --animate-sheet-out: sheet-out 150ms var(--ease-standard) forwards;
+
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes overlay-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+  @keyframes dialog-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes sheet-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  @keyframes menu-out {
+    to {
+      opacity: 0;
+      transform: scale(0.97);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Fonts point at variables that next/font puts on <html>, so they must be "inline" */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Base styles */
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-app);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--color-fg-muted);
+    opacity: 1;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-subtle);
+    color: var(--color-fg);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .lucide {
+    stroke-width: 1.75;
+  }
 }

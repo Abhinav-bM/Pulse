@@ -1,7 +1,6 @@
 "use client";
 
 import { CURRENT_USER } from "@/lib/mock-data";
-import { Button } from "../ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,

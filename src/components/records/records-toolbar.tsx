@@ -18,7 +18,7 @@ import {
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, XIcon } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export function RecordsToolbar() {
@@ -92,6 +92,17 @@ export function RecordsToolbar() {
     });
   };
 
+  const handleClearFilters = () => {
+    const params = new URLSearchParams(currentParams);
+    params.delete("q");
+    params.delete("status");
+    params.delete("priority");
+    const nextParams = params.toString();
+    router.replace(nextParams ? `${pathname}?${nextParams}` : pathname, {
+      scroll: false,
+    });
+  };
+
   return (
     <div className="mb-4 flex flex-wrap items-center gap-2">
       <RecordsSearchInput
@@ -148,6 +159,14 @@ export function RecordsToolbar() {
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
+      {selectedStatuses.length > 0 ||
+      selectedPriorities.length > 0 ||
+      currentQuery.length > 0 ? (
+        <Button variant="secondary" size="sm" onClick={handleClearFilters}>
+          Clear filters
+          <XIcon aria-hidden="true" />
+        </Button>
+      ) : null}
     </div>
   );
 }

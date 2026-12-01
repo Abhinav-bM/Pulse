@@ -87,10 +87,6 @@ function dueInfo(r: PulseRecord, now: Date) {
   return formatDueDate(r.dueAt, now);
 }
 
-/* ------------------------------------------------------------------ */
-/* Columns                                                             */
-/* ------------------------------------------------------------------ */
-
 function buildColumns(
   now: Date,
   onDelete: (r: PulseRecord) => void,
@@ -293,10 +289,6 @@ function buildColumns(
     },
   ];
 }
-
-/* ------------------------------------------------------------------ */
-/* Component                                                           */
-/* ------------------------------------------------------------------ */
 
 type RecordsTableProps = {
   records: PulseRecord[];

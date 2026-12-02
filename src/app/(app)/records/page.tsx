@@ -78,17 +78,23 @@ async function RecordsData({
         })
       : allRecords;
 
+  const hasActiveFilters =
+    Boolean(query) || selectedStatuses.size > 0 || selectedPriorities.size > 0;
+
   return (
-    <RecordsTable
-      key={`${query}|${statusValues.join(",")}|${priorityValues.join(",")}`}
-      records={records}
-      now={now.toISOString()}
-      filtered={
-        Boolean(query) ||
-        selectedStatuses.size > 0 ||
-        selectedPriorities.size > 0
-      }
-    />
+    <>
+      {hasActiveFilters && (
+        <p className="mb-3 text-small text-fg-muted" aria-live="polite">
+          {records.length} {records.length === 1 ? "record" : "records"}
+        </p>
+      )}
+      <RecordsTable
+        key={`${query}|${statusValues.join(",")}|${priorityValues.join(",")}`}
+        records={records}
+        now={now.toISOString()}
+        filtered={hasActiveFilters}
+      />
+    </>
   );
 }
 

@@ -13,10 +13,7 @@ const priorityStyles: Record<
   high: { bars: 3, color: "text-priority-high" },
 };
 
-/**
- * Three bars, always drawn. Active bars take the priority color, the rest are
- * light grey, so Low/Medium/High share one silhouette and differ by fill count.
- */
+
 function PrioritySignal({ bars, className }: { bars: 1 | 2 | 3; className?: string }) {
   const heights = [5, 8.5, 12];
   return (

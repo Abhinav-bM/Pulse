@@ -1,7 +1,7 @@
 import { Copy, MoreHorizontal, Pencil, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Kbd, Tooltip } from "@/components/ui/tooltip";
-import { PriorityIndicator } from "@/components/records/priority-indicator";
+import { PriorityIndicator } from "@/features/records/components/priority-indicator";
 import { RECORD_PRIORITIES } from "@/types/record";
 
 export default function Home() {

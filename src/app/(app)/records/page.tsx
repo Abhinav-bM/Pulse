@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import {
   RecordsTable,
   RecordsTableSkeleton,
-} from "@/components/records/records-table";
+} from "@/features/records/components/records-table";
 import { getMockRecords } from "@/lib/mock-data";
 import { PlusIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,7 @@ import {
   RECORD_STATUSES,
   type RecordStatus,
 } from "@/types/record";
-import { RecordsToolbar } from "@/components/records/records-toolbar";
+import { RecordsToolbar } from "@/features/records/components/records-toolbar";
 
 export const metadata: Metadata = { title: "Records" };
 
@@ -28,7 +28,7 @@ async function RecordsData({
   searchParams: PageProps<"/records">["searchParams"];
 }) {
   await connection();
-  const { q, status, priority } = await searchParams;
+  const { q, status, priority, page: pageParam } = await searchParams;
 
   const now = new Date();
 
@@ -54,6 +54,12 @@ async function RecordsData({
       : [];
   const selectedPriorities = new Set(priorityValues);
 
+  const pageSize = 10;
+  const requestedPage = Number.parseInt(
+    typeof pageParam === "string" ? pageParam : "1",
+    10,
+  );
+
   const allRecords = getMockRecords(now);
 
   const records =
@@ -78,6 +84,13 @@ async function RecordsData({
         })
       : allRecords;
 
+  const pageCount = Math.max(1, Math.ceil(records.length / pageSize));
+  const currentPage = Number.isFinite(requestedPage)
+    ? Math.min(Math.max(requestedPage, 1), pageCount)
+    : 1;
+  const startIndex = (currentPage - 1) * pageSize;
+  const pageRecords = records.slice(startIndex, startIndex + pageSize);
+
   const hasActiveFilters =
     Boolean(query) || selectedStatuses.size > 0 || selectedPriorities.size > 0;
 
@@ -89,10 +102,15 @@ async function RecordsData({
         </p>
       )}
       <RecordsTable
-        key={`${query}|${statusValues.join(",")}|${priorityValues.join(",")}`}
-        records={records}
+        key={`${query}|${statusValues.join(",")}|${priorityValues.join(",")}|${currentPage}`}
+        records={pageRecords}
         now={now.toISOString()}
         filtered={hasActiveFilters}
+        currentPage={currentPage}
+        hasNextPage={currentPage < pageCount}
+        hasPrevious={currentPage > 1}
+        totalRecords={records.length}
+        pageSize={pageSize}
       />
     </>
   );

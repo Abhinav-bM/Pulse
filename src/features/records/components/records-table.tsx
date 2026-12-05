@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import {
   flexRender,
   getCoreRowModel,
@@ -53,6 +53,7 @@ import {
   TableHead,
   TableHeader,
   TableMessage,
+  TablePagination,
   TableRow,
   TableSkeletonRows,
 } from "@/components/ui/table";
@@ -298,6 +299,11 @@ type RecordsTableProps = {
   /** True when filters/search are active: changes the empty-state message. */
   filtered?: boolean;
   density?: "default" | "compact";
+  currentPage?: number;
+  hasNextPage?: boolean;
+  hasPrevious?: boolean;
+  totalRecords: number;
+  pageSize: number;
 };
 
 export function RecordsTable({
@@ -306,10 +312,17 @@ export function RecordsTable({
   status = "ready",
   filtered = false,
   density = "default",
+  currentPage = 1,
+  hasNextPage = false,
+  hasPrevious = false,
+  totalRecords,
+  pageSize,
 }: RecordsTableProps) {
   const router = useRouter();
-  const now = useMemo(() => new Date(nowIso), [nowIso]);
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
+  const now = useMemo(() => new Date(nowIso), [nowIso]);
   // Local copy so the demo delete works without a backend.
   const [data, setData] = useState(records);
   const [sorting, setSorting] = useState<SortingState>([
@@ -335,7 +348,6 @@ export function RecordsTable({
 
   const rows = table.getRowModel().rows;
 
-  /** Whole row opens the record, except clicks on controls or while selecting text. */
   function handleRowClick(e: MouseEvent<HTMLTableRowElement>, id: string) {
     const target = e.target as HTMLElement;
     if (
@@ -344,6 +356,39 @@ export function RecordsTable({
       return;
     if (window.getSelection()?.toString()) return;
     router.push(`/records/${id}`);
+  }
+
+  const handlePaginationNext = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (hasNextPage) {
+      params.set("page", String(currentPage + 1));
+      router.replace(`${pathname}?${params.toString()}`);
+    }
+  };
+
+  const handlePaginationPrevious = () => {
+    if (currentPage > 1) {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("page", String(currentPage - 1));
+      router.replace(`${pathname}?${params.toString()}`);
+    }
+  };
+
+  function Pagination() {
+    return (
+      <div className="flex justify-end">
+        <TablePagination
+          className="mt-2 md:mt-3"
+          onNext={handlePaginationNext}
+          onPrevious={handlePaginationPrevious}
+          currentPage={currentPage}
+          hasNextPage={hasNextPage}
+          hasPrevious={hasPrevious}
+          totalRecords={totalRecords}
+          pageSize={pageSize}
+        />
+      </div>
+    );
   }
 
   if (status === "error") {
@@ -448,6 +493,9 @@ export function RecordsTable({
           </TableBody>
         </Table>
       </TableContainer>
+      <div className="hidden md:block">
+        <Pagination />
+      </div>
 
       {/* <768px: stacked list */}
       <ul className="divide-y divide-divider rounded-md border bg-surface md:hidden">
@@ -504,6 +552,9 @@ export function RecordsTable({
           );
         })}
       </ul>
+      <div className="md:hidden">
+        <Pagination />
+      </div>
 
       <ConfirmDialog
         open={toDelete !== null}

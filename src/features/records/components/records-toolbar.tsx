@@ -60,6 +60,8 @@ export function RecordsToolbar() {
       params.delete("status");
     }
 
+    params.delete("page");
+
     const nextParams = params.toString();
     router.replace(nextParams ? `${pathname}?${nextParams}` : pathname, {
       scroll: false,
@@ -86,6 +88,8 @@ export function RecordsToolbar() {
       params.delete("priority");
     }
 
+    params.delete("page");
+
     const nextParams = params.toString();
     router.replace(nextParams ? `${pathname}?${nextParams}` : pathname, {
       scroll: false,
@@ -97,6 +101,7 @@ export function RecordsToolbar() {
     params.delete("q");
     params.delete("status");
     params.delete("priority");
+    params.delete("page");
     const nextParams = params.toString();
     router.replace(nextParams ? `${pathname}?${nextParams}` : pathname, {
       scroll: false,
@@ -193,6 +198,10 @@ function RecordsSearchInput({
         params.delete("q");
       }
 
+      if (trimmedQuery !== initialQuery) {
+        params.delete("page");
+      }
+
       const nextParams = params.toString();
       const nextUrl = nextParams ? `${pathname}?${nextParams}` : pathname;
       const currentUrl = currentParams
@@ -205,7 +214,7 @@ function RecordsSearchInput({
     }, 300);
 
     return () => window.clearTimeout(timeoutId);
-  }, [currentParams, pathname, query, router]);
+  }, [currentParams, pathname, query, router, initialQuery]);
 
   return (
     <SearchInput

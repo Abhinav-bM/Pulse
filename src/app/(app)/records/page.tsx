@@ -17,6 +17,8 @@ import { RecordsToolbar } from "@/features/records/components/records-toolbar";
 
 export const metadata: Metadata = { title: "Records" };
 
+const DEFAULT_PAGE_SIZE = 10;
+
 /**
  * Reads the current time, so under Cache Components it must run at request time:
  * `await connection()` first, inside a <Suspense> boundary (see Next docs: caching →
@@ -28,7 +30,13 @@ async function RecordsData({
   searchParams: PageProps<"/records">["searchParams"];
 }) {
   await connection();
-  const { q, status, priority, page: pageParam } = await searchParams;
+  const {
+    q,
+    status,
+    priority,
+    page: pageParam,
+    pageSize: pSize,
+  } = await searchParams;
 
   const now = new Date();
 
@@ -54,7 +62,13 @@ async function RecordsData({
       : [];
   const selectedPriorities = new Set(priorityValues);
 
-  const pageSize = 10;
+  const allowedPageSizes = [10, 25, 50];
+  const requestedPageSize = Number(pSize);
+
+  const pageSize = allowedPageSizes.includes(requestedPageSize)
+    ? requestedPageSize
+    : DEFAULT_PAGE_SIZE;
+
   const requestedPage = Number.parseInt(
     typeof pageParam === "string" ? pageParam : "1",
     10,
@@ -102,7 +116,7 @@ async function RecordsData({
         </p>
       )}
       <RecordsTable
-        key={`${query}|${statusValues.join(",")}|${priorityValues.join(",")}|${currentPage}`}
+        key={`${query}|${statusValues.join(",")}|${priorityValues.join(",")}|${currentPage}|${pageSize}`}
         records={pageRecords}
         now={now.toISOString()}
         filtered={hasActiveFilters}

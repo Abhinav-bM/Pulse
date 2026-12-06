@@ -44,6 +44,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
+  RowPerPageSelector,
   SortableHeader,
   Table,
   TableBody,
@@ -374,6 +375,13 @@ export function RecordsTable({
     }
   };
 
+  const handlePageSizeClick = (size: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("pageSize", String(size));
+    params.delete("page");
+    router.replace(`${pathname}?${params.toString()}`);
+  };
+
   function Pagination() {
     return (
       <div className="flex justify-end">
@@ -386,6 +394,19 @@ export function RecordsTable({
           hasPrevious={hasPrevious}
           totalRecords={totalRecords}
           pageSize={pageSize}
+        />
+      </div>
+    );
+  }
+
+  function PageSizePicker() {
+    return (
+      <div className="flex justify-end">
+        <RowPerPageSelector
+          sizes={[10, 25, 50]}
+          onPageSizeClick={handlePageSizeClick}
+          currentSize={pageSize}
+          className="mt-2"
         />
       </div>
     );
@@ -493,6 +514,7 @@ export function RecordsTable({
           </TableBody>
         </Table>
       </TableContainer>
+      <PageSizePicker />
       <div className="hidden md:block">
         <Pagination />
       </div>

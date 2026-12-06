@@ -164,6 +164,38 @@ export function TablePagination({
   );
 }
 
+export function RowPerPageSelector({
+  sizes,
+  onPageSizeClick,
+  currentSize,
+  className,
+}: {
+  sizes: number[];
+  onPageSizeClick: (size: number) => void;
+  currentSize: number;
+  className?: string;
+}) {
+  if (!sizes.length) return null;
+  return (
+    <div className={cn(className)}>
+      <span>Page size </span>
+      {sizes.map((size) => (
+        <Button
+          className={cn(
+            currentSize === size ? "text-fg" : "text-fg-muted ml-1",
+          )}
+          key={size}
+          onClick={() => onPageSizeClick(size)}
+          size="sm"
+          aria-pressed={currentSize === size ? true : undefined}
+        >
+          {size}
+        </Button>
+      ))}
+    </div>
+  );
+}
+
 type SortDirection = false | "asc" | "desc";
 
 type SortableHeaderProps = {

@@ -17,6 +17,7 @@ import {
   ChevronDown,
   Clock,
   Copy,
+  Delete,
   Inbox,
   MoreHorizontal,
   Pencil,
@@ -335,6 +336,7 @@ export function RecordsTable({
   ]);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [toDelete, setToDelete] = useState<PulseRecord | null>(null);
+  const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState<boolean>(false);
 
   const columns = useMemo(() => buildColumns(now, setToDelete), [now]);
 
@@ -359,12 +361,20 @@ export function RecordsTable({
     const selectedIds = new Set(
       table.getSelectedRowModel().rows.map((row) => row.original.id),
     );
-    console.log(selectedIds);
     setData((prev) =>
       prev.map((r) => (selectedIds.has(r?.id) ? { ...r, status } : r)),
     );
     table.resetRowSelection();
   }
+
+  const handleBulkDelete = () => {
+    const selectedIds = new Set(
+      table.getSelectedRowModel().rows.map((row) => row.original.id),
+    );
+    setData((pre) => pre.filter((r) => !selectedIds.has(r.id)));
+    table.resetRowSelection();
+    toast.success(`Deleted ${selectedIds.size} records`);
+  };
 
   function handleRowClick(e: MouseEvent<HTMLTableRowElement>, id: string) {
     const target = e.target as HTMLElement;
@@ -491,6 +501,13 @@ export function RecordsTable({
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={() => setIsBulkDeleteOpen(true)}
+          >
+            Delete <Delete />
+          </Button>
           <Button
             size="sm"
             variant="secondary"
@@ -647,6 +664,20 @@ export function RecordsTable({
           });
           toast.success(`Deleted ${id}`);
         }}
+      />
+
+      <ConfirmDialog
+        open={isBulkDeleteOpen}
+        destructive
+        onOpenChange={setIsBulkDeleteOpen}
+        title={`Delete ${selectedCount} ${
+          selectedCount === 1 ? "record" : "records"
+        }?`}
+        description="The selected records and their activity history will be permanently deleted. This can't be undone."
+        confirmLabel={`Delete ${selectedCount} ${
+          selectedCount === 1 ? "record" : "records"
+        }`}
+        onConfirm={handleBulkDelete}
       />
     </>
   );

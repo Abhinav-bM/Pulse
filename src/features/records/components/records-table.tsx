@@ -14,6 +14,7 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import {
+  ChevronDown,
   Clock,
   Copy,
   Inbox,
@@ -23,6 +24,7 @@ import {
   SearchX,
   Trash2,
   UserPlus,
+  XIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -40,6 +42,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -64,6 +67,7 @@ import { StatusBadge } from "./status-badge";
 import {
   RECORD_PRIORITIES,
   RECORD_STATUSES,
+  STATUS_LABELS,
   type PulseRecord,
 } from "@/types/record";
 
@@ -351,6 +355,17 @@ export function RecordsTable({
 
   const selectedCount = table.getSelectedRowModel().rows.length;
 
+  function updateRecordStatus(status: PulseRecord["status"]) {
+    const selectedIds = new Set(
+      table.getSelectedRowModel().rows.map((row) => row.original.id),
+    );
+    console.log(selectedIds);
+    setData((prev) =>
+      prev.map((r) => (selectedIds.has(r?.id) ? { ...r, status } : r)),
+    );
+    table.resetRowSelection();
+  }
+
   function handleRowClick(e: MouseEvent<HTMLTableRowElement>, id: string) {
     const target = e.target as HTMLElement;
     if (
@@ -455,12 +470,34 @@ export function RecordsTable({
       {selectedCount > 0 && (
         <div className="mb-3 flex items-center gap-3 rounded-md border bg-surface px-3 py-2">
           <span className="text-small text-fg">{selectedCount} selected</span>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="secondary" size="sm">
+                Status
+                <ChevronDown aria-hidden="true" />
+              </Button>
+            </DropdownMenuTrigger>
+
+            <DropdownMenuContent>
+              <DropdownMenuLabel>Change status to</DropdownMenuLabel>
+              {RECORD_STATUSES.map((status) => (
+                <DropdownMenuItem
+                  key={status}
+                  onSelect={() => updateRecordStatus(status)}
+                >
+                  {STATUS_LABELS[status]}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button
             size="sm"
             variant="secondary"
             onClick={() => table.resetRowSelection()}
           >
             Clear
+            <XIcon aria-hidden="true" />
           </Button>
         </div>
       )}

@@ -349,6 +349,8 @@ export function RecordsTable({
 
   const rows = table.getRowModel().rows;
 
+  const selectedCount = table.getSelectedRowModel().rows.length;
+
   function handleRowClick(e: MouseEvent<HTMLTableRowElement>, id: string) {
     const target = e.target as HTMLElement;
     if (
@@ -450,6 +452,18 @@ export function RecordsTable({
 
   return (
     <>
+      {selectedCount > 0 && (
+        <div className="mb-3 flex items-center gap-3 rounded-md border bg-surface px-3 py-2">
+          <span className="text-small text-fg">{selectedCount} selected</span>
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => table.resetRowSelection()}
+          >
+            Clear
+          </Button>
+        </div>
+      )}
       {/* ≥768px: table */}
       <TableContainer className="hidden md:block">
         <Table>
